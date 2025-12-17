@@ -300,7 +300,7 @@ func initInstanceWithConfig(s *Instance, apps appConfig, config *Config) error {
 	}
 	s.AddComponents(s.Inbound)
 
-	internet.InitSystemDialer(s.DNS, s.Outbound)
+	internet.InitSystemDialer(s.DNS, s.Outbound, config.Socket)
 	for _, cfg := range config.Inbound {
 		if err := AddInboundHandler(s, cfg); err != nil {
 			return err
